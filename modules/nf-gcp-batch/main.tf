@@ -86,6 +86,24 @@ resource "google_project_iam_member" "nf_launch_run_batch_editor" {
   member  = "serviceAccount:${google_service_account.nf_launch_run.email}"
 }
 
+resource "google_project_iam_member" "nf_launch_run_logging_viewer" {
+  project = local.effective_project_id
+  role    = "roles/logging.viewer"
+  member  = "serviceAccount:${google_service_account.nf_launch_run.email}"
+}
+
+resource "google_project_iam_member" "nf_launch_run_secret_admin" {
+  project = local.effective_project_id
+  role    = "roles/secretmanager.admin"
+  member  = "serviceAccount:${google_service_account.nf_launch_run.email}"
+}
+
+resource "google_project_iam_member" "nf_launch_run_storage_bucket_viewer" {
+  project = local.effective_project_id
+  role    = "roles/storage.bucketViewer"
+  member  = "serviceAccount:${google_service_account.nf_launch_run.email}"
+}
+
 resource "google_service_account_iam_member" "nf_launch_run_service_account_user" {
   service_account_id = google_service_account.nextflow_job.name
   role               = "roles/iam.serviceAccountUser"
@@ -98,10 +116,34 @@ resource "google_project_iam_member" "nextflow_job_batch_agent_reporter" {
   member  = "serviceAccount:${google_service_account.nextflow_job.email}"
 }
 
+resource "google_project_iam_member" "nextflow_job_batch_editor" {
+  project = local.effective_project_id
+  role    = "roles/batch.jobsEditor"
+  member  = "serviceAccount:${google_service_account.nextflow_job.email}"
+}
+
+resource "google_project_iam_member" "nextflow_job_secret_accessor" {
+  project = local.effective_project_id
+  role    = "roles/secretmanager.secretAccessor"
+  member  = "serviceAccount:${google_service_account.nextflow_job.email}"
+}
+
+resource "google_project_iam_member" "nextflow_job_storage_bucket_viewer" {
+  project = local.effective_project_id
+  role    = "roles/storage.bucketViewer"
+  member  = "serviceAccount:${google_service_account.nextflow_job.email}"
+}
+
 resource "google_project_iam_member" "nextflow_job_logging_writer" {
   project = local.effective_project_id
   role    = "roles/logging.logWriter"
   member  = "serviceAccount:${google_service_account.nextflow_job.email}"
+}
+
+resource "google_service_account_iam_member" "nextflow_job_service_account_user" {
+  service_account_id = google_service_account.nextflow_job.name
+  role               = "roles/iam.serviceAccountUser"
+  member             = "serviceAccount:${google_service_account.nextflow_job.email}"
 }
 
 resource "google_storage_bucket_iam_member" "nf_launch_run_work_object_admin" {

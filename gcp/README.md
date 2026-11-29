@@ -18,12 +18,15 @@ Google Cloud Batch is job-based and does not use persistent pools. Instead, this
 The deployment creates these environment-specific service accounts and
 bindings:
 
-- The launch-run account has `roles/batch.jobsEditor` on the project and
-  `roles/iam.serviceAccountUser` on the Nextflow job account. It also has
-  access to the work bucket for staging and collecting workflow data.
-- The Nextflow job account has `roles/batch.agentReporter` and
-  `roles/logging.logWriter` on the project, plus work-bucket access for Batch
-  task VMs.
+- The launch-run account has `roles/batch.jobsEditor`, `roles/logging.viewer`,
+  `roles/secretmanager.admin`, and `roles/storage.bucketViewer` on the project,
+  plus `roles/iam.serviceAccountUser` on the Nextflow job account. It also has
+  work-bucket access for staging and collecting workflow data.
+- The Nextflow job account has `roles/batch.agentReporter`,
+  `roles/batch.jobsEditor`, `roles/logging.logWriter`,
+  `roles/secretmanager.secretAccessor`, and `roles/storage.bucketViewer` on the
+  project, plus `roles/iam.serviceAccountUser` on itself and work-bucket access
+  for Batch task VMs.
 - The nf-command-center datalink account has work-bucket access for data-link
   operations.
 
